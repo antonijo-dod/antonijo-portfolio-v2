@@ -4,11 +4,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const skills = [
-  "JavaScript (ES6+)",
-  "HTML & (S)CSS",
-  "React",
-  "Node.js",
-  "WordPress",
+  "JavaScript / TypeScript",
+  "React & Next.js",
+  "Node.js & Php",
+  "PostgreSQL & MySQL",
 ];
 
 const About = () => (
@@ -26,8 +25,8 @@ const About = () => (
       {/* Text */}
       <div>
         <p>
-          Hello! I&apos;m Antonijo, a self-taught full stack web developer based
-          in Ireland.
+          Hello! I'm Antonijo, a self-taught frontend developer based in
+          Ireland, with full stack range.
         </p>
         <p>
           I enjoy creating things that live on the internet, whether that be

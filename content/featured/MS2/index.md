@@ -1,9 +1,9 @@
 ---
-date: '3'
-title: 'MS2 APP'
-cover: './ms2look.png'
-github: 'https://github.com/antonijoDod/ms2-back'
-external: 'http://167.172.105.146/welcome'
+date: "2"
+title: "MS2 APP"
+cover: "./ms2look.png"
+github: "https://github.com/antonijoDod/ms2-back"
+external: "http://167.172.105.146/welcome"
 tech:
   - React.js
   - Node.js

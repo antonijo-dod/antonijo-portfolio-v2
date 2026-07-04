@@ -33,8 +33,9 @@ const Hero = () => {
     </h3>,
 
     <p key="desc" className="mt-5 max-w-[500px]">
-      I&apos;m a frontend web developer, specializing in building exceptional
-      websites, applications, and everything in between.
+      I'm a frontend developer who works just as well with clients as with other
+      developers — turning conversations into shipped features, and requirements
+      into exceptional websites and applications.
     </p>,
 
     <a key="cta" href={`mailto:${email}`} className="btn mt-[50px]">
