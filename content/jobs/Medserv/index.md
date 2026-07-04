@@ -3,7 +3,7 @@ date: "2026-06-28"
 title: "Frontend developer"
 company: "Medserv"
 location: "Ireland"
-range: "April 2023 - Present"
+range: "April 2023 - June 2026"
 url: "https:/medserv.ie/"
 ---
 
