@@ -1,10 +1,10 @@
 ---
 date: '2015-12-21'
-title: 'IT tehnician'
+title: 'IT Technician'
 company: 'Image Enter'
 location: 'Croatia'
-range: 'Februar 2016 - May 2018'
+range: 'February 2016 - May 2018'
 url: 'https://image-enter.hr/'
 ---
 
-- Working like a IT tehnican, customer support
+- Worked as an IT technician providing hardware support and customer service

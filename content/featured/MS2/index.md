@@ -12,7 +12,6 @@ tech:
 showInProjects: true
 ---
 
-Current project on witch i work now for one of my clients.
+A field operations app built for a client. Used to create and track work orders in real time, from assignment through to status reporting.
 
-The application is used to create work orders on field and report status.
-For front end is used React and for back end Node.js with Express.js
+Built with React on the frontend and Node.js with Express on the backend.

@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 const skills = [
   "JavaScript / TypeScript",
   "React & Next.js",
-  "Node.js & Php",
+  "Node.js & PHP",
   "PostgreSQL & MySQL",
 ];
 

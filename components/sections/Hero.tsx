@@ -38,9 +38,14 @@ const Hero = () => {
       into exceptional websites and applications.
     </p>,
 
-    <a key="cta" href={`mailto:${email}`} className="btn mt-[50px]">
-      Get In Touch
-    </a>,
+    <div key="cta" className="flex items-center gap-5 mt-12.5">
+      <a href={`mailto:${email}`} className="btn">
+        Get In Touch
+      </a>
+      <a href="#projects" className="font-mono text-fz-sm text-green hover:underline underline-offset-4">
+        See my work ↓
+      </a>
+    </div>,
   ];
 
   return (
