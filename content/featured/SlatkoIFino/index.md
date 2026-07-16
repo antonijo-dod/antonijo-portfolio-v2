@@ -2,7 +2,7 @@
 date: "1"
 title: "Slatko I Fino"
 cover: "./slatkoifino-cover.webp"
-github: "#"
+github: "https://github.com/antonijo-dod/admin.slatkoifino.com"
 external: "https://slatkoifino.com"
 tech:
   - Next.js
