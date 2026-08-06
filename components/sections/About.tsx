@@ -4,10 +4,15 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const skills = [
-  "JavaScript / TypeScript",
-  "React & Next.js",
-  "Node.js & PHP",
-  "PostgreSQL & MySQL",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind CSS",
+  "Node.js",
+  "NestJS",
+  "Express.js",
+  "PostgreSQL",
+  "AI",
 ];
 
 const About = () => (
@@ -24,10 +29,7 @@ const About = () => (
     <div className="block md:grid md:grid-cols-[3fr_2fr] gap-[50px]">
       {/* Text */}
       <div>
-        <p>
-          Hello! I'm Antonijo, a self-taught frontend developer based in
-          Ireland, with full stack range.
-        </p>
+        <p>Hello! I'm Antonijo, a full-stack developer based in Ireland.</p>
         <p>
           I enjoy creating things that live on the internet, whether that be
           websites, applications, or anything in between. My goal is to always

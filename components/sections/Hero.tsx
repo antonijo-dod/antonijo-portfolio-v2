@@ -33,16 +33,19 @@ const Hero = () => {
     </h3>,
 
     <p key="desc" className="mt-5 max-w-[500px]">
-      I'm a frontend developer who works just as well with clients as with other
-      developers — turning conversations into shipped features, and requirements
-      into exceptional websites and applications.
+      I'm a fullstack developer who works just as well with clients as with
+      other developers — turning conversations into shipped features, and
+      requirements into exceptional websites and applications.
     </p>,
 
     <div key="cta" className="flex items-center gap-5 mt-12.5">
       <a href={`mailto:${email}`} className="btn">
         Get In Touch
       </a>
-      <a href="#projects" className="font-mono text-fz-sm text-green hover:underline underline-offset-4">
+      <a
+        href="#projects"
+        className="font-mono text-fz-sm text-green hover:underline underline-offset-4"
+      >
         See my work ↓
       </a>
     </div>,
