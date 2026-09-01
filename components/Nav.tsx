@@ -105,7 +105,7 @@ const Nav = () => {
                 className="ml-3.75"
               >
                 <a
-                  href="/Antonijo_Dod_fullstack_CV_2026.pdf"
+                  href="/Antonijo_Dod_fullstack_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-green bg-transparent border border-green rounded px-4 py-3 font-mono text-fz-xs leading-none no-underline cursor-pointer [transition:var(--transition)] hover:bg-green-tint"
