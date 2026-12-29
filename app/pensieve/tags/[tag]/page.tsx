@@ -9,16 +9,16 @@ interface PageProps {
 export async function generateStaticParams() {
   const posts = getMarkdownFiles('posts');
   const tags = new Set<string>();
-  posts.forEach(post => {
+  posts.forEach((post) => {
     const postTags = post.tags as string[] | undefined;
-    postTags?.forEach(t => tags.add(t.toLowerCase()));
+    postTags?.forEach((t) => tags.add(t.toLowerCase()));
   });
-  return Array.from(tags).map(tag => ({ tag }));
+  return Array.from(tags).map((tag) => ({ tag }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tag } = await params;
-  return { title: `#${tag} | Antonijo Đođ` };
+  return { title: `#${tag}` };
 }
 
 export default async function TagPage({ params }: PageProps) {
@@ -30,50 +30,46 @@ export default async function TagPage({ params }: PageProps) {
     return dateB - dateA;
   });
 
-  const posts = allPosts.filter(post => {
+  const posts = allPosts.filter((post) => {
     const tags = post.tags as string[] | undefined;
-    return tags?.some(t => t.toLowerCase() === tag);
+    return tags?.some((t) => t.toLowerCase() === tag);
   });
 
   return (
-    <main style={{ padding: '200px 150px' }}>
-      <div className="breadcrumb">
-        <span className="arrow">&larr;</span>
-        <Link href="/pensieve">The Pensieve</Link>
-      </div>
+    <main className="mx-auto max-w-4xl px-5 pt-12 pb-24 sm:px-8 sm:pt-16">
+      <Link
+        href="/pensieve"
+        className="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink-muted transition-colors hover:text-accent"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to Notes</span>
+      </Link>
 
-      <h1
-        style={{
-          margin: '0 0 40px',
-          color: 'var(--lightest-slate)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: 'clamp(26px, 5vw, 50px)',
-        }}>
-        <span style={{ color: 'var(--green)' }}>#</span>
+      <h1 className="mt-8 font-mono text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <span className="text-accent">#</span>
         {tag}
       </h1>
 
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-        {posts.map((post, i) => {
+      <ul className="mt-8 divide-y divide-border border-t border-b border-border">
+        {posts.map((post) => {
           const dateStr = post.date
-            ? new Date(String(post.date)).toLocaleDateString('en-US', {
+            ? new Date(String(post.date)).toLocaleDateString('en-IE', {
                 year: 'numeric',
-                month: 'long',
+                month: 'short',
                 day: 'numeric',
               })
             : '';
 
           return (
-            <li key={i} style={{ borderBottom: '1px solid var(--lightest-navy)', padding: '20px 0' }}>
-              <Link href={`/pensieve/${post.slug}`} className="hover:text-[var(--green)]">
-                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                  <h2 style={{ margin: 0, color: 'var(--lightest-slate)', fontSize: 'var(--fz-xxl)', fontWeight: 600 }}>
-                    {String(post.title ?? post.slug)}
-                  </h2>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fz-xs)', color: 'var(--slate)' }}>
-                    {dateStr}
-                  </span>
-                </div>
+            <li key={post.slug} className="py-5">
+              <Link
+                href={`/pensieve/${post.slug}`}
+                className="group flex flex-wrap items-baseline justify-between gap-2"
+              >
+                <h2 className="text-lg font-semibold text-ink transition-colors group-hover:text-accent">
+                  {String(post.title ?? post.slug)}
+                </h2>
+                <span className="font-mono text-xs text-ink-muted">{dateStr}</span>
               </Link>
             </li>
           );

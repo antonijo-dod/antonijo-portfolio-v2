@@ -1,80 +1,81 @@
-"use client";
+import Link from 'next/link';
+import { cvPath, email, location } from '@/lib/config';
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { email } from "@/lib/config";
-import { navDelay } from "@/lib/utils";
+const proofPoints = [
+  { value: '4 × 100', label: 'Lighthouse score (Mobile & Desktop, Bellissima)' },
+  { value: '8+ yrs', label: 'Shipping production web & full-stack apps' },
+  { value: '3+ yrs', label: 'Full-time remote product team at Medserv' },
+  { value: 'End-to-End', label: 'React · Next.js · TypeScript · NestJS · PostgreSQL' },
+];
 
-const Hero = () => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setIsMounted(true), navDelay);
-    return () => clearTimeout(timeout);
-  }, []);
-
-  const items = [
-    <h1
-      key="greeting"
-      className="mb-[30px] ml-[4px] text-green font-mono text-[clamp(var(--fz-sm),5vw,var(--fz-md))] font-normal"
-    >
-      Hi, my name is
-    </h1>,
-
-    <h2 key="name" className="big-heading text-lightest-slate">
-      Antonijo Dod.
-    </h2>,
-
-    <h3
-      key="tagline"
-      className="big-heading text-slate mt-[10px] leading-[0.9]"
-    >
-      I build things for the web.
-    </h3>,
-
-    <p key="desc" className="mt-5 max-w-[500px]">
-      I'm a fullstack developer who works just as well with clients as with
-      other developers — turning conversations into shipped features, and
-      requirements into exceptional websites and applications.
-    </p>,
-
-    <div key="cta" className="flex items-center gap-5 mt-12.5">
-      <a href={`mailto:${email}`} className="btn">
-        Get In Touch
-      </a>
-      <a
-        href="#projects"
-        className="font-mono text-fz-sm text-green hover:underline underline-offset-4"
-      >
-        See my work ↓
-      </a>
-    </div>,
-  ];
-
+export default function Hero() {
   return (
-    <section
-      className="flex flex-col items-start justify-center min-h-screen"
-      style={{ marginTop: "calc(-1 * var(--main-padding-top))" }}
-    >
-      <AnimatePresence>
-        {isMounted &&
-          items.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.3,
-                delay: (i + 1) * 0.1,
-                ease: [0.645, 0.045, 0.355, 1],
-              }}
-            >
-              {item}
-            </motion.div>
-          ))}
-      </AnimatePresence>
+    <section className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 sm:pt-24 sm:pb-24">
+      <div className="max-w-3xl">
+        <div className="inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-soft px-3.5 py-1.5 font-mono text-xs font-medium text-accent">
+          <span className="h-2 w-2 rounded-full bg-accent" />
+          <span>Open to Remote &amp; Hybrid Roles · Ireland &amp; EU</span>
+        </div>
+
+        <h1 className="mt-7 text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.06]">
+          Antonijo Dod
+          <span className="mt-2 block text-ink-secondary">
+            Full-Stack Engineer who cares about real business outcomes.
+          </span>
+        </h1>
+
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+          I build fast, conversion-focused web products end to end—from Figma and
+          TypeScript interfaces to NestJS APIs, PostgreSQL schemas, automated test
+          suites, and self-hosted CI/CD. Based in Ireland, happiest on product-minded
+          teams where engineering directly moves the needle for users.
+        </p>
+
+        <p className="mt-3 font-mono text-xs text-ink-muted">{location}</p>
+
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <Link
+            href="#work"
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+          >
+            <span>View Selected Work</span>
+            <span aria-hidden="true">↓</span>
+          </Link>
+
+          <a
+            href={cvPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
+          >
+            <span>Download CV</span>
+          </a>
+
+          <a
+            href={`mailto:${email}`}
+            className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-ink-secondary transition-colors hover:text-accent"
+          >
+            <span>{email}</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Proof Bar */}
+      <div className="mt-14 grid grid-cols-1 gap-3 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {proofPoints.map((item) => (
+          <div
+            key={item.value}
+            className="rounded-xl border border-border bg-surface px-4 py-4"
+          >
+            <p className="font-mono text-xl font-semibold tracking-tight text-ink">
+              {item.value}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              {item.label}
+            </p>
+          </div>
+        ))}
+      </div>
     </section>
   );
-};
-
-export default Hero;
+}

@@ -1,15 +1,16 @@
 ---
-date: "1"
-title: "Slatko I Fino"
+date: "2025-11-01"
+title: "Slatko i Fino"
 cover: "./slatkoifino-cover.webp"
 github: "https://github.com/antonijo-dod/admin.slatkoifino.com"
 external: "https://slatkoifino.com"
 tech:
   - Next.js
-  - React
-  - NestJs
+  - TypeScript
+  - NestJS
   - Strapi
-  - Stripe
+  - Tailwind CSS
+  - Google Gemini API
 showInProjects: true
 ---
 

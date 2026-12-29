@@ -1,58 +1,86 @@
 import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import Nav from '@/components/Nav';
-import Social from '@/components/Social';
-import Email from '@/components/Email';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { siteDescription, siteName, siteTitle, siteUrl } from '@/lib/config';
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'Antonijo Đođ | Web Developer',
-  description:
-    'Antonijo Đođ is a web developer specializing in building exceptional digital experiences.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteTitle,
+    template: `%s | ${siteName}`,
+  },
+  description: siteDescription,
   openGraph: {
-    title: 'Antonijo Đođ | Web Developer',
-    description: 'Antonijo Đođ is a web developer specializing in building exceptional digital experiences.',
-    images: ['/images/og.png'],
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+    siteName,
+    locale: 'en_IE',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('antonijo-theme');
+    if (stored === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (stored === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen flex flex-col bg-bg text-ink font-sans antialiased">
         <a
-          href="#content"
-          style={{
-            position: 'absolute',
-            top: 'auto',
-            left: '-999px',
-            width: '1px',
-            height: '1px',
-            overflow: 'hidden',
-            zIndex: -99,
-          }}
-          className="focus:static focus:w-auto focus:h-auto focus:p-4 focus:outline-none focus:rounded focus:bg-[var(--light-navy)] focus:text-green focus:font-mono focus:text-fz-sm focus:z-[99]">
-          Skip to Content
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none"
+        >
+          Skip to content
         </a>
 
-        <div
-          id="root"
-          style={{
-            minHeight: '100vh',
-            display: 'grid',
-            gridTemplateRows: '1fr auto',
-            gridTemplateColumns: '100%',
-          }}>
-          <Nav />
-          <Social />
-          <Email />
+        <Header />
 
-          <div id="content" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-            {children}
-            <Footer />
-          </div>
+        <div id="main-content" className="flex-1">
+          {children}
         </div>
+
+        <Footer />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 ---
 date: "2020-03-27"
-title: 'Website ecommerce website for "Janosh"'
+title: 'Janosh E-Commerce'
 github: ""
 external: "https://janosh.hr/"
 tech:

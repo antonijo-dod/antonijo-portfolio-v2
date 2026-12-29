@@ -1,14 +1,16 @@
 ---
-date: "2"
-title: "MS2 APP"
+date: "2020-09-01"
+title: "MS2 Field Operations App"
 cover: "./ms2look.png"
 github: "https://github.com/antonijoDod/ms2-back"
-external: "http://167.172.105.146/welcome"
+external: ""
 tech:
-  - React.js
+  - React
   - Node.js
+  - Express
+  - MongoDB
   - Ant Design
-  - Digital Ocean
+  - DigitalOcean
 showInProjects: true
 ---
 
