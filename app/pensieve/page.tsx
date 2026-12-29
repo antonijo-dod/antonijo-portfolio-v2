@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { getMarkdownFiles } from '@/lib/markdown';
 
 export const metadata: Metadata = {
-  title: 'Pensieve | Antonijo Đođ',
+  title: 'Notes',
+  description: 'Technical notes and troubleshooting logs by Antonijo Dod.',
 };
 
 export default function Pensieve() {
@@ -14,90 +15,62 @@ export default function Pensieve() {
   });
 
   return (
-    <main style={{ padding: '200px 150px' }}>
-      <div className="breadcrumb">
-        <span className="arrow">&larr;</span>
-        <Link href="/">Antonijo Đođ</Link>
-      </div>
+    <main className="mx-auto max-w-4xl px-5 pt-12 pb-24 sm:px-8 sm:pt-16">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink-muted transition-colors hover:text-accent"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to Antonijo Dod</span>
+      </Link>
 
-      <h1
-        style={{
-          margin: '0 0 20px',
-          color: 'var(--lightest-slate)',
-          fontSize: 'clamp(40px, 8vw, 80px)',
-        }}>
-        The Pensieve
-      </h1>
+      <header className="mt-8">
+        <p className="font-mono text-xs uppercase tracking-widest text-accent">
+          Notes Archive
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+          Technical Notes
+        </h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+          Older debugging write-ups and development notes kept online for reference.
+        </p>
+      </header>
 
-      <p style={{ marginBottom: '40px', color: 'var(--slate)', maxWidth: '600px' }}>
-        A collection of posts about things I&apos;ve learned, built, or found interesting.
-      </p>
-
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-        {posts.map((post, i) => {
+      <ul className="mt-10 divide-y divide-border border-t border-b border-border">
+        {posts.map((post) => {
           const tags = post.tags as string[] | undefined;
           const title = String(post.title ?? post.slug);
-          const dateStr = post.date ? new Date(String(post.date)).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+          const dateStr = post.date
+            ? new Date(String(post.date)).toLocaleDateString('en-IE', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })
+            : '';
 
           return (
-            <li
-              key={i}
-              style={{
-                borderBottom: '1px solid var(--lightest-navy)',
-                padding: '20px 0',
-              }}>
-              <Link
-                href={`/pensieve/${post.slug}`}
-                style={{ display: 'block' }}
-                className="hover:text-[var(--green)]">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '10px' }}>
-                  <h2
-                    style={{
-                      margin: 0,
-                      color: 'var(--lightest-slate)',
-                      fontSize: 'var(--fz-xxl)',
-                      fontWeight: 600,
-                      transition: 'var(--transition)',
-                    }}
-                    className="group-hover:text-[var(--green)]">
+            <li key={post.slug} className="py-6">
+              <Link href={`/pensieve/${post.slug}`} className="group block">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
                     {title}
                   </h2>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 'var(--fz-xs)',
-                      color: 'var(--slate)',
-                      whiteSpace: 'nowrap',
-                    }}>
+                  <span className="font-mono text-xs text-ink-muted">
                     {dateStr}
                   </span>
                 </div>
 
                 {tags && tags.length > 0 && (
-                  <ul
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      gap: '10px',
-                      listStyle: 'none',
-                      padding: 0,
-                      margin: '10px 0 0',
-                    }}>
-                    {tags.map((tag, j) => (
-                      <li
-                        key={j}
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: 'var(--fz-xxs)',
-                          color: 'var(--green)',
-                          padding: '2px 8px',
-                          border: '1px solid var(--green)',
-                          borderRadius: 'var(--border-radius)',
-                        }}>
-                        {tag}
-                      </li>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-secondary"
+                      >
+                        #{tag}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
                 )}
               </Link>
             </li>
